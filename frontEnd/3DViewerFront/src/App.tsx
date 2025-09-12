@@ -1,33 +1,32 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import {useState} from 'react'
+import {Canvas} from '@react-three/fiber'
+import {OrbitControls} from '@react-three/drei'
+// import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [isActive, setIsActive] = useState(false);
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <h1>3D Viewer</h1>
+
+      <main style={{ width: '100vw', height: '100vh' }}>
+        <Canvas> 
+          <ambientLight intensity={0.1} />
+          <directionalLight color="red" position={[0, 0, 5]} />
+          <mesh 
+          onPointerOver={() => setIsActive(true)} 
+          onPointerOut={() => setIsActive(false)} 
+          position={[0, 0, 0]}
+          // scale={isActive ? 1.5 : 1}>
+          >
+            <boxGeometry args={[2, 2, 2]} />
+            <meshBasicMaterial color={isActive ? 'hotpink' : 'orange'} />
+          </mesh>
+          <OrbitControls />
+        </Canvas>
+      </main>
     </>
   )
 }
