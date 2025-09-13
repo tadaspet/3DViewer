@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+.file-upload-label {
+  @apply flex items-center justify-center whitespace-nowrap rounded-lg border border-dashed border-white/25 px-6 py-6 cursor-pointer hover:border-indigo-400 transition select-none w-full ;
+}
+
+.dark-theme {
+  --primary-color: #facc15; /* Yellow 400 */
+  --secondary-color: #2563eb; /* Blue 500 */
+  --background-color: #1e293b; /* Gray 800 */
+  --border-color: #64748b; /* Gray 600 */
+  --text-color: #ffffff; /* White */
+}
+
+.toast-success {
+  background-color: #2563eb; /* Blue 600 */
+  color: #facc15; /* Yellow 400 for contrast */
+}
+
+.toast-error {
+  background-color: #2563eb; /* Blue 600 */
+  color: #facc15; /* Yellow 400 for contrast */
+}
