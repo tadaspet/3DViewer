@@ -1,3 +1,2 @@
-export const DEFAULT_SIDEBAR_WIDTH = 0.3;
-export const SIDEBAR_MIN_WIDTH = 0.2;
-export const SIDEBAR_MAX_WIDTH = 0.4;
+export const FILE_UPLOAD_FAIL = 'Wrong file format!';
+export const FILE_UPLOAD_SUCCESS = 'Uploaded successfully!';

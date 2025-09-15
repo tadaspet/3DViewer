@@ -1,68 +1,32 @@
 import React from 'react';
 import { FileUpload } from './FileUpload';
+import './styles.css';
+import { type ModelInfo } from '../../types/ModelInfo';
+import { ActiveModelInfo } from './ActiveModelInfo';
+import { UploadFileList } from './UploadFileList';
+import { PageTitle } from './PageTitle';
+import { PAGE_TITLE } from '../../types/Constants';
 
 interface SidebarProps {
   onFileUpload: (file: File) => void;
+  modelInfo: ModelInfo;
+  uploadedFile?: File | null;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ onFileUpload }) => {
+const Sidebar: React.FC<SidebarProps> = ({ onFileUpload, modelInfo, uploadedFile }) => {
   return (
-    <aside className="flex flex-col p-4 bg-gray-800 border-r border-gray-700 relative select-none">
-      {/* Page Title */}
-      <div className="p-2 border-b border-gray-700">
-        <h1 className="text-yellow-400 text-4xl font-bold text-center">3D Viewer</h1>
-      </div>
+    <aside className="flex flex-col p-4 bg-gray-800 border-r border-gray-700 relative select-none w-80">
+      <PageTitle title={PAGE_TITLE} />
+      
       {/* User Info */}
-      <div className="my-4 p-2 border-b border-gray-700">
-        <div>
-          <div>
-            <div>user@email.com</div>
-          </div>
-        </div>
+      <div className="sidebar-section">
+        <div className="sidebar-section-title">User</div>
+        <div className="text-indigo-300">user@email.com</div>
       </div>
-      {/* File Upload */}
-      <div className="my-4 p-2 border-b border-gray-700">
-        <FileUpload onFileUpload={onFileUpload} />
-      </div>
-      {/* Uploaded File List */}
-      <div className="my-4 p-2 border-b border-gray-700">
-        <div>uploaded files</div>
-        <ul>
-          <li>example.glb</li>
-        </ul>
-      </div>
-      {/* Collapsible Model Info Section */}
-      <div className="my-4 p-2 border-b border-gray-700">
-        <details>
-          <summary>Active Model Info</summary>
-          <div>
-            <div>
-              Drawcalls: <span>1</span>
-            </div>
-            <div>
-              Geometries: <span>1</span>
-            </div>
-            <div>
-              Textures: <span>3</span>
-            </div>
-            <div>
-              Animations: <span>0</span>
-            </div>
-            <div>
-              Materials: <span>1</span>
-            </div>
-            <div>
-              Images: <span> 1</span>
-            </div>
-            <div>
-              Vertices: <span>4150</span>
-            </div>
-            <div>
-              Extensions: <span>None</span>
-            </div>
-          </div>
-        </details>
-      </div>
+      
+      <FileUpload onFileUpload={onFileUpload} />
+      <UploadFileList uploadedFile={uploadedFile} />
+      <ActiveModelInfo modelInfo={modelInfo} />
     </aside>
   );
 };

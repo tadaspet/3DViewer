@@ -1,11 +1,61 @@
 @import "tailwindcss";
 
 .file-upload-label {
-  @apply flex items-center justify-center whitespace-nowrap rounded-lg border border-dashed border-white/25 px-6 py-6 cursor-pointer hover:border-indigo-400 transition select-none w-full ;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 0.5rem;
+  border-width: 1px;
+  border-style: dashed;
+  border-color: rgba(255,255,255,0.25); /* gray-700/25 */
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  width: 100%;
 }
 
-.dark-theme {
-  --primary-color: #facc15; /* Yellow 400 */
+.file-upload-label:hover {
+  border-color: #818cf8; /* indigo-400 */
+  color: #a5b4fc; /* indigo-300 */
+}
+
+.file-upload-label.dragging {
+  border-color: #818cf8; /* indigo-400 */
+  background-color: rgba(49,46,129,0.2); /* indigo-900/20 */
+  color: #a5b4fc; /* indigo-300 */
+  width: 100%;
+}
+
+.sidebar-section {
+  margin-bottom: 0.5rem;
+  padding: 1rem;
+  border-bottom-width: 1px;
+  border-color: rgba(255,255,255,0.25); /* gray-700 */
+}
+
+.sidebar-section-title {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #facc15; /* yellow-400 */
+}
+
+.sidebar-empty-message {
+  font-style: italic;
+  color: #9ca3af; /* gray-400 */
+}
+
+.sidebar-active-element {
+  display: flex;
+  align-items: center;
+  color: #a5b4fc; /* indigo-300 */
+}
+
+.text-theme {
+  --primary-color: #efecb1; /* Yellow 400 */
   --secondary-color: #2563eb; /* Blue 500 */
   --background-color: #1e293b; /* Gray 800 */
   --border-color: #64748b; /* Gray 600 */
